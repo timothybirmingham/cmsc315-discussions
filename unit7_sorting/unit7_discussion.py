@@ -13,6 +13,8 @@ Your goal is to demonstrate both your coding ability and your
 understanding of algorithm efficiency and behavior.
 """
 
+import time
+import random
 
 def bubble_sort(lst):
     """
@@ -28,7 +30,22 @@ def bubble_sort(lst):
     - Add meaningful comments.
 
     """
-    pass
+    # original list
+    arr = lst.copy()
+    n = len(arr)
+
+    for i in range(n - 1):
+        swapped = False
+
+        for j in range(n - i - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+                swapped = True
+
+        if not swapped:
+            break
+
+    return arr
 
 
 def merge_sort(lst):
@@ -45,7 +62,15 @@ def merge_sort(lst):
     - Add meaningful comments.
 
     """
-    pass
+    if len(lst) <= 1:
+        return lst.copy()
+
+    mid = len(lst) // 2
+
+    left = merge_sort(lst[:mid])
+    right = merge_sort(lst[mid:])
+
+    return merge(left, right)
 
 
 def merge(left, right):
@@ -60,7 +85,22 @@ def merge(left, right):
     - Return the merged sorted list.
     - Add meaningful comments.
     """
-    pass
+    result = []
+    i = 0
+    j = 0
+
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+
+    result.extend(left[i:])
+    result.extend(right[j:])
+
+    return result
 
 
 def main():
@@ -78,7 +118,11 @@ def main():
     # 5. Clearly label and display all results.
 
     print("\n=== DATASET #1 ===")
-    print("TODO: Create an unsorted dataset and test both sorting algorithms.")
+    dataset1 = [64, 34, 25, 12, 22, 11, 90]
+
+    print("Original list:", dataset1)
+    print("Bubble Sort:", bubble_sort(dataset1))
+    print("Merge Sort:", merge_sort(dataset1))
 
     # ===============================
     # TODO (Student): DATASET #2
@@ -91,8 +135,15 @@ def main():
     # 4. Compare the results.
 
     print("\n=== DATASET #2 ===")
-    print("TODO: Create a second dataset and compare sorting results.")
+    dataset2 = [45, 18, 72, 3, 56, 29, 81, 10]
 
+    bubble_result = bubble_sort(dataset2)
+    merge_result = merge_sort(dataset2)
+
+    print("Original list:", dataset2)
+    print("Bubble Sort:", bubble_result)
+    print("Merge Sort:", merge_result)
+    print("Results match:", bubble_result == merge_result)
     # ===============================
     # TODO (Student): EDGE CASES
     # ===============================
@@ -109,10 +160,52 @@ def main():
     # Explain what happens in each case.
 
     print("\n=== EDGE CASE TESTS ===")
-    print("TODO: Demonstrate and explain edge cases.")
+    empty_list = []
 
+    print("\nEmpty list:", empty_list)
+    print("Bubble Sort:", bubble_sort(empty_list))
+    print("Merge Sort:", merge_sort(empty_list))
 
+    sorted_list = [1, 2, 3, 4, 5]
 
+    print("\nSorted list:", sorted_list)
+    print("Bubble Sort:", bubble_sort(sorted_list))
+    print("Merge Sort:", merge_sort(sorted_list))
+
+    duplicate_list = [5, 2, 5, 3, 2, 1]
+
+    print("\nList with duplicates:", duplicate_list)
+    print("Bubble Sort:", bubble_sort(duplicate_list))
+    print("Merge Sort:", merge_sort(duplicate_list))
+
+    print("\n=== PERFORMANCE ANALYSIS ===")
+
+    for size in [100, 1000, 5000]:
+        dataset = [random.randint(1, 10000) for i in range(size)]
+
+        start = time.perf_counter()
+        bubble_sort(dataset)
+        bubble_time = time.perf_counter() - start
+
+        start = time.perf_counter()
+        merge_sort(dataset)
+        merge_time = time.perf_counter() - start
+
+        print("\nDataset size:", size)
+        print("Bubble Sort time:", bubble_time)
+        print("Merge Sort time:", merge_time)
+
+    print("\nBubble Sort: O(n^2) average and worst case")
+    print("Bubble Sort: O(n) best case")
+    print("Merge Sort: O(n log n)")
+
+    print("\n=== REAL-WORLD SORTING EXAMPLE ===")
+
+    prices = [49.99, 19.99, 89.99, 9.99, 34.99]
+
+    print("Original prices:", prices)
+    print("Bubble Sort:", bubble_sort(prices))
+    print("Merge Sort:", merge_sort(prices))
 
 if __name__ == "__main__":
     main()
